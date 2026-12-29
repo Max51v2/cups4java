@@ -33,12 +33,15 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class IppClientIT extends AbstractIppOperationTest {
 
+    //VAR
+    IppHttp http = IppHttp.getInstance();
+
     protected IppClient createHttpClient() {
-        return IppHttp.createHttpClient();
+        return http.createHttpClient();
     }
 
     protected IppRequest createRequest() {
-        return IppHttp.createRequest(getPrintersURI());
+        return http.createRequest(getPrintersURI());
     }
 
     /**

@@ -24,6 +24,9 @@ Fixed :
 
     - PrinterStateEnum => improrer enum stateName value for int 4 ("printing" -> "processing")
 
+Disclaimer :
+I didn't run tests that require a Docker container or a printer
+
 ##########################################################################
 
 # Cups4j

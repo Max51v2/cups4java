@@ -27,6 +27,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public final class IppHttpTest {
 
+    //VAR
+    private static IppHttp http = IppHttp.getInstance();
     private static final URI PRINTER_URI = URI.create("ipp://localhost:631/printers/test");
     private static final URI HTTP_URI = URI.create("http://localhost:631/printers/test");
     private static final URI HTTPS_URI = URI.create("https://localhost:631/printers/test");
@@ -35,21 +37,14 @@ public final class IppHttpTest {
 
     @Test
     public void testCreateHttpClient() {
-        IppClient client = IppHttp.createHttpClient();
+        IppClient client = http.createHttpClient();
         assertNotNull(client);
-    }
-
-    @Test
-    public void testCreateHttpClientIsSingleton() {
-        IppClient first = IppHttp.createHttpClient();
-        IppClient second = IppHttp.createHttpClient();
-        assertSame(first, second);
     }
 
     @Test
     public void testSetHttpHeadersWithNullPrinter() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, null);
+        http.setHttpHeaders(request, null, null);
         assertEquals("local", request.getHeader("target-group"));
     }
 
@@ -57,14 +52,14 @@ public final class IppHttpTest {
     public void testSetHttpHeadersWithPrinter() {
         TestHttpRequest request = new TestHttpRequest();
         CupsPrinter printer = new CupsPrinter(null, PRINTER_URI, PRINTER_NAME);
-        IppHttp.setHttpHeaders(request, printer, null);
+        http.setHttpHeaders(request, printer, null);
         assertEquals(PRINTER_NAME, request.getHeader("target-group"));
     }
 
     @Test
     public void testSetHttpHeadersNoAuthWhenNull() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, null);
+        http.setHttpHeaders(request, null, null);
         assertNull(request.getHeader("Authorization"));
     }
 
@@ -72,7 +67,7 @@ public final class IppHttpTest {
     public void testSetHttpHeadersNoAuthWhenBlankUserid() {
         TestHttpRequest request = new TestHttpRequest();
         CupsAuthentication blankAuth = new CupsAuthentication("", "secret");
-        IppHttp.setHttpHeaders(request, null, blankAuth);
+        http.setHttpHeaders(request, null, blankAuth);
         assertNull(request.getHeader("Authorization"));
     }
 
@@ -81,7 +76,7 @@ public final class IppHttpTest {
         String maliciousName = "my-printer\r\nX-Injected: true";
         CupsPrinter printer = new CupsPrinter(PRINTER_URI, maliciousName);
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, printer, null);
+        http.setHttpHeaders(request, printer, null);
         String header = request.getHeader("target-group");
         assertNotNull(header);
         assertFalse(header.contains("\r"), "Header value must not contain CR");
@@ -91,7 +86,7 @@ public final class IppHttpTest {
     @Test
     public void testSetHttpHeadersWithBasicAuth() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, AUTH);
+        http.setHttpHeaders(request, null, AUTH);
         String authHeader = request.getHeader("Authorization");
         assertNotNull(authHeader);
         assertTrue(authHeader.startsWith("Basic "));
@@ -104,7 +99,7 @@ public final class IppHttpTest {
         try {
             TestHttpRequest request = new TestHttpRequest();
             assertThrows(IllegalStateException.class,
-                    () -> IppHttp.setHttpHeaders(request, null, AUTH, HTTP_URI));
+                    () -> http.setHttpHeaders(request, null, AUTH, HTTP_URI));
             assertNull(request.getHeader("Authorization"));
         } finally {
             if (previous == null) {
@@ -118,7 +113,7 @@ public final class IppHttpTest {
     @Test
     public void testSetHttpHeadersAllowsBasicAuthOverHttps() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, AUTH, HTTPS_URI);
+        http.setHttpHeaders(request, null, AUTH, HTTPS_URI);
         String authHeader = request.getHeader("Authorization");
         assertNotNull(authHeader);
         assertTrue(authHeader.startsWith("Basic "));
@@ -130,7 +125,7 @@ public final class IppHttpTest {
         System.setProperty("cups4j.allowInsecureAuth", "true");
         try {
             TestHttpRequest request = new TestHttpRequest();
-            IppHttp.setHttpHeaders(request, null, AUTH, HTTP_URI);
+            http.setHttpHeaders(request, null, AUTH, HTTP_URI);
             String authHeader = request.getHeader("Authorization");
             assertNotNull(authHeader);
             assertTrue(authHeader.startsWith("Basic "));
@@ -146,7 +141,7 @@ public final class IppHttpTest {
     @Test
     public void testSetHttpHeadersAllowsHttpWithoutCredentials() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, null, HTTP_URI);
+        http.setHttpHeaders(request, null, null, HTTP_URI);
         assertNull(request.getHeader("Authorization"));
     }
 
@@ -154,21 +149,21 @@ public final class IppHttpTest {
     public void testSetHttpHeadersAllowsHttpWithBlankCredentials() {
         TestHttpRequest request = new TestHttpRequest();
         CupsAuthentication blankAuth = new CupsAuthentication("", "secret");
-        IppHttp.setHttpHeaders(request, null, blankAuth, HTTP_URI);
+        http.setHttpHeaders(request, null, blankAuth, HTTP_URI);
         assertNull(request.getHeader("Authorization"));
     }
 
     @Test
     public void testSetHttpHeadersRejectsNonHttpScheme() {
         TestHttpRequest request = new TestHttpRequest();
-        assertThrows(IllegalArgumentException.class, () -> IppHttp.setHttpHeaders(request, null, AUTH,
+        assertThrows(IllegalArgumentException.class, () -> http.setHttpHeaders(request, null, AUTH,
                 URI.create("ftp://localhost:631/printers/test")));
     }
 
     @Test
     public void testSetHttpHeadersWithNullUriKeepsBasicAuth() {
         TestHttpRequest request = new TestHttpRequest();
-        IppHttp.setHttpHeaders(request, null, AUTH, null);
+        http.setHttpHeaders(request, null, AUTH, null);
         String authHeader = request.getHeader("Authorization");
         assertNotNull(authHeader);
         assertTrue(authHeader.startsWith("Basic "));

@@ -17,6 +17,8 @@ package org.cups4j.ipp.attributes;
 import org.simpleframework.xml.ElementList;
 import org.simpleframework.xml.Namespace;
 import org.simpleframework.xml.Root;
+
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -35,6 +37,12 @@ public class CollectionAttribute {
     @org.simpleframework.xml.Attribute(name = "description", required = false)
     protected String description;
 
+    public List<MemberAttribute> getMemberAttribute() {
+        if (memberAttribute == null) {
+            memberAttribute = new ArrayList<>();
+        }
+        return this.memberAttribute;
+    }
 
     public String getName() {
         return name;
