@@ -59,7 +59,7 @@ public class CupsGetPrintersOperation extends IppOperation {
     map.put(
             "requested-attributes",
             "copies-supported page-ranges-supported printer-name printer-info printer-state printer-location printer-make-and-model printer-uri-supported media-supported media-default sides-supported sides-default orientation-requested-supported printer-resolution-supported printer printer-resolution-default number-up-default number-up-supported document-format-supported print-color-mode-supported print-color-mode-default device-uri media-source-supported");
-//    map.put("requested-attributes", "all");
+
     this.ippPort = cupsURL.getPort();
 
     IppResult result = request(null, URI.create(cupsURL + "/printers"), map, creds);

@@ -51,10 +51,10 @@ public class CupsPrinter {
   private String sidesDefault = null;
   private String deviceURI = null;
 
-    private String deviceUri = null;
-    private String printerState = null;
-    private String printerStateMessage = null;
-    private String printerStateReasons = null;
+  private String deviceUri = null;
+  private String printerState = null;
+  private String printerStateMessage = null;
+  private String printerStateReasons = null;
 
   private String numberUpDefault = null;
   private List<String> numberUpSupported = new ArrayList<>();
@@ -506,7 +506,7 @@ public class CupsPrinter {
   }
   /**
    * Get location attribute for this printer
-   * 
+   *
    * @return location
    */
   public String getLocation() {

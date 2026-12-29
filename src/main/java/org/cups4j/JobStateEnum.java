@@ -20,8 +20,7 @@ package org.cups4j;
  * State of print jobs
  */
 public enum JobStateEnum {
-	PENDING("pending"), PENDING_HELD("pending-held"), PROCESSING("processing"), PROCESSING_STOPPED(
-			"processing-stopped"), CANCELED("canceled"), ABORTED("aborted"), COMPLETED("completed");
+	PENDING("pending"), PENDING_HELD("pending-held"), PROCESSING("processing"), PROCESSING_STOPPED("processing-stopped"), CANCELED("canceled"), ABORTED("aborted"), COMPLETED("completed");
 
 	private String value;
 

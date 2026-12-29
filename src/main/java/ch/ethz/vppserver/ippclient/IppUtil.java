@@ -15,16 +15,16 @@ import java.util.ArrayList;
 
 /**
  * Copyright (C) 2008 ITS of ETH Zurich, Switzerland, Sarah Windler Burri
- * 
+ *
  * This program is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Lesser General Public License as published by the Free
  * Software Foundation; either version 3 of the License, or (at your option) any
  * later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful, but WITHOUT
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
  * FOR A PARTICULAR PURPOSE.
- * 
+ *
  * See the GNU Lesser General Public License for more details. You should have
  * received a copy of the GNU Lesser General Public License along with this
  * program; if not, see http://www.gnu.org/licenses.
@@ -34,7 +34,7 @@ public class IppUtil {
   private final static Charset DEFAULT_CHARSET = StandardCharsets.UTF_8;;
 
   /**
-   * 
+   *
    * @param a
    *          high byte
    * @param b
@@ -46,7 +46,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param b
    *          byte
    * @return String
@@ -57,7 +57,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param b
    *          byte
    * @return String with Marker '0x' ahead
@@ -69,7 +69,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param dst
    *          array of byte
    * @return String representation
@@ -109,10 +109,9 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * Encode in default encoding ('utf-8')
-   * 
-   * @see toBytes(str,null)
+   *
    * @return array of byte
    * @throws UnsupportedEncodingException
    */
@@ -123,7 +122,7 @@ public class IppUtil {
   /**
    * see RFC 2579 for DateAndTime byte length and explanation of byte fields IPP
    * datetime must have a length of eleven bytes
-   * 
+   *
    * @param dst
    *          byte array
    * @return String representation of dateTime
@@ -160,7 +159,7 @@ public class IppUtil {
   /**
    * See RFC2910, http://www.ietf.org/rfc/rfc2910 IPP boolean is defined as
    * SIGNED-BYTE where 0x00 is 'false' and 0x01 is 'true'
-   * 
+   *
    * @param b
    *          byte
    * @return String representation of boolean: i.e. true, false
@@ -170,7 +169,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param ipAddress
    * @return true or false
    * @throws IOException
@@ -180,7 +179,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param str
    * @return
    * @throws CharacterCodingException
@@ -190,7 +189,7 @@ public class IppUtil {
   }
 
   /**
-   * 
+   *
    * @param str
    * @param charset
    * @return
@@ -215,8 +214,8 @@ public class IppUtil {
 
   /**
    * concatenate nio-ByteBuffers
-   * 
-   * @param  ArrayList <ByteBuffer> buffers
+   *
+   * @param  buffers
    * @return ByteBuffer
    */
   public static ByteBuffer concatenateBytebuffers(ArrayList<ByteBuffer> buffers) {

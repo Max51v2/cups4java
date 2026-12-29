@@ -1,8 +1,36 @@
-[![License](https://img.shields.io/badge/License-GNU%20LGPL-blue.svg)](https://github.com/harwey/cups4j/blob/master/LICENSE)
-[![Maven Central Version](https://img.shields.io/maven-central/v/org.cups4j/cups4j)](https://central.sonatype.com/artifact/org.cups4j/cups4j)
+##########################################################################
+
+This project if a fork of version 0.8.4 by harwey
+
+=> https://github.com/harwey/cups4j
+
+What I did :
+
+Added :
+
+    - IppHttp.SetTimeout()
+
+
+Migrated :
+
+    - JAXB => SimpleXML
+    
+    - JDK 11 => JDK 27
+    
+      => Can be rolled back between 11 and 27 in pom.xml
+
+
+Fixed :
+
+    - PrinterStateEnum => improrer enum stateName value for int 4 ("printing" -> "processing")
+
+##########################################################################
+
 # Cups4j
 
 ``Cups4j`` — the Java printing library for CUPS.
+
+[![License](https://img.shields.io/badge/License-GNU%20LGPL-blue.svg)](https://github.com/harwey/cups4j/blob/master/LICENSE)
 
 ## Table of Contents
 
@@ -18,19 +46,6 @@
 * [More Infos](#more-infos)
 * [License](LICENSE)
 
-## Importing
-
-This library is available on the Maven Central repository, [here](https://mvnrepository.com/artifact/org.cups4j/cups4j).  
-To import and use **cups4j** in your project, add the following dependency in your `pom.xml` file:
-
-```maven-pom
-<dependency>
-    <groupId>org.cups4j</groupId>
-    <artifactId>cups4j</artifactId>
-    <version>0.8.4</version>
-</dependency>
-```
-
 ## Usage
 
 ### Basic usage
@@ -40,6 +55,12 @@ CupsPrinter cupsPrinter = cupsClient.getDefaultPrinter();
 InputStream inputStream = new FileInputStream("test-file.pdf");
 PrintJob printJob = new PrintJob.Builder(inputStream).build();
 PrintRequestResult printRequestResult = cupsPrinter.print(printJob);
+```
+
+### Set request timeout
+```java
+IppHttp http = IppHttp.getInstance();
+http.setTimeout(String.valueOf([INT]));
 ```
 
 ### Connect to custom host

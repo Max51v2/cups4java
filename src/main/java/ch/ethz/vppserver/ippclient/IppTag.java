@@ -8,16 +8,16 @@ import java.nio.ByteBuffer;
 
 /*
  * Copyright (C) 2008 ITS of ETH Zurich, Switzerland, Sarah Windler Burri
- * 
+ *
  * This program is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Lesser General Public License as published by the Free
  * Software Foundation; either version 3 of the License, or (at your option) any
  * later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful, but WITHOUT
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
  * FOR A PARTICULAR PURPOSE.
- * 
+ *
  * See the GNU Lesser General Public License for more details. You should have
  * received a copy of the GNU Lesser General Public License along with this
  * program; if not, see <http://www.gnu.org/licenses/>.
@@ -67,11 +67,11 @@ public class IppTag {
   private final static short NULL_LENGTH = 0;
 
   private static int requestID = 0; // required attribute within operations
-                                    // (will increase with
-                                    // every request)
+  // (will increase with
+  // every request)
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param operation
    * @return
@@ -82,7 +82,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param operation
    * @param charset
@@ -91,7 +91,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getOperation(ByteBuffer ippBuf, short operation, String charset, String naturalLanguage)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getOperation(): ippBuf is null");
       return null;
@@ -114,7 +114,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -128,7 +128,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -142,7 +142,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -156,7 +156,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -170,7 +170,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -184,7 +184,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -198,7 +198,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -208,7 +208,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -219,7 +219,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -227,12 +227,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getCharset(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, CHARSET_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -242,19 +242,19 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getNaturalLanguage(ByteBuffer ippBuf, String attributeName)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getNaturalLanguage(ippBuf, attributeName, null);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -262,12 +262,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getNaturalLanguage(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, NATURAL_LANGUAGE_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -277,7 +277,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -288,7 +288,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -296,12 +296,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getUri(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, URI_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -311,7 +311,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -322,7 +322,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -330,12 +330,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getUriScheme(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, URI_SCHEME_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -343,7 +343,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getNameWithoutLanguage(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getNameWithoutLanguage(): ippBuf is null");
       return null;
@@ -366,7 +366,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -374,7 +374,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getTextWithoutLanguage(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getTextWithoutLanguage(): ippBuf is null");
       return null;
@@ -437,7 +437,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getInteger(ByteBuffer ippBuf, String attributeName, int value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getInteger(): ippBuf is null");
       return null;
@@ -456,7 +456,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -466,7 +466,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -496,7 +496,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -504,7 +504,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getBoolean(ByteBuffer ippBuf, String attributeName, boolean value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getBoolean(): ippBuf is null");
       return null;
@@ -527,7 +527,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -537,7 +537,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -560,7 +560,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -568,7 +568,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getEnum(ByteBuffer ippBuf, String attributeName, int value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getEnum(): ippBuf is null");
       return null;
@@ -586,7 +586,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -596,7 +596,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -619,7 +619,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value1
@@ -629,7 +629,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getResolution(ByteBuffer ippBuf, String attributeName, int value1, int value2, byte value3)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getResolution(): ippBuf is null");
       return null;
@@ -649,7 +649,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -659,14 +659,14 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getRangeOfInteger(ByteBuffer ippBuf, String attributeName)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getRangeOfInteger(): ippBuf is null");
       return null;
@@ -683,7 +683,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value1
@@ -692,7 +692,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getRangeOfInteger(ByteBuffer ippBuf, String attributeName, int value1, int value2)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getRangeOfInteger(): ippBuf is null");
       return null;
@@ -734,7 +734,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -744,19 +744,19 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getMimeMediaType(ByteBuffer ippBuf, String attributeName)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getMimeMediaType(ippBuf, attributeName, null);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -764,12 +764,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getMimeMediaType(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, MIME_MEDIA_TYPE_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    * @throws UnsupportedEncodingException
@@ -779,7 +779,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @return
@@ -790,7 +790,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param attributeName
    * @param value
@@ -798,12 +798,12 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   public static ByteBuffer getKeyword(ByteBuffer ippBuf, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     return getUsAscii(ippBuf, KEYWORD_TAG, attributeName, value);
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @return
    */
@@ -817,7 +817,7 @@ public class IppTag {
   }
 
   /**
-   * 
+   *
    * @param ippBuf
    * @param tag
    * @param attributeName
@@ -826,7 +826,7 @@ public class IppTag {
    * @throws UnsupportedEncodingException
    */
   private static ByteBuffer getUsAscii(ByteBuffer ippBuf, byte tag, String attributeName, String value)
-      throws UnsupportedEncodingException {
+          throws UnsupportedEncodingException {
     if (ippBuf == null) {
       LOG.error("IppTag.getUsAscii(): ippBuf is null");
       return null;

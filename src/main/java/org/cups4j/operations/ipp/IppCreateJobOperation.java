@@ -16,9 +16,17 @@
  */
 package org.cups4j.operations.ipp;
 
-import ch.ethz.vppserver.ippclient.IppResponse;
-import ch.ethz.vppserver.ippclient.IppResult;
-import ch.ethz.vppserver.ippclient.IppTag;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.apache.commons.io.IOUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsClient;
@@ -31,16 +39,9 @@ import org.cups4j.operations.IppOperation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.net.URI;
-import java.net.URL;
-import java.nio.ByteBuffer;
-import java.util.Base64;
-import java.util.HashMap;
-import java.util.Map;
+import ch.ethz.vppserver.ippclient.IppResponse;
+import ch.ethz.vppserver.ippclient.IppResult;
+import ch.ethz.vppserver.ippclient.IppTag;
 
 /**
  * The class IppCreateJobOperation represents the create-job operation.
@@ -190,10 +191,12 @@ public class IppCreateJobOperation extends IppOperation {
     private static IppResult sendRequest(CupsPrinter printer, URI uri,
             ByteBuffer ippBuf,
             CupsAuthentication creds) throws IOException {
-        IppClient client = IppHttp.createHttpClient();
+        
+        IppHttp http = IppHttp.getInstance();
+        IppClient client = http.createHttpClient();
 
-        IppRequest ippRequest = IppHttp.createRequest(uri);
-        IppHttp.setHttpHeaders(ippRequest, printer, creds, uri);
+        IppRequest ippRequest = http.createRequest(uri);
+        http.setHttpHeaders(ippRequest, printer, creds, uri);
 
         byte[] bytes = new byte[ippBuf.limit()];
         ippBuf.get(bytes);

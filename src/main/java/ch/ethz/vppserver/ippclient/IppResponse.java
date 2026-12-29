@@ -20,16 +20,16 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Copyright (C) 2008 ITS of ETH Zurich, Switzerland, Sarah Windler Burri
- * 
+ *
  * This program is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Lesser General Public License as published by the Free
  * Software Foundation; either version 3 of the License, or (at your option) any
  * later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful, but WITHOUT
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
  * FOR A PARTICULAR PURPOSE.
- * 
+ *
  * See the GNU Lesser General Public License for more details. You should have
  * received a copy of the GNU Lesser General Public License along with this
  * program; if not, see <http://www.gnu.org/licenses/>.
@@ -66,7 +66,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param channel
    * @return
    * @throws IOException
@@ -129,8 +129,8 @@ public class IppResponse {
   }
 
   /**
-   * 
-   * @param channel
+   *
+   * @param buffer
    * @return
    * @throws IOException
    */
@@ -171,7 +171,7 @@ public class IppResponse {
 
   /**
    * concatenate nio-ByteBuffers
-   * 
+   *
    * @param buffers
    *          ArrayList<ByteBuffer>
    * @return ByteBuffer
@@ -193,7 +193,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @return
    */
   private String getHTTPHeader() {
@@ -212,7 +212,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @return
    */
   private String getIPPHeader() {
@@ -254,7 +254,7 @@ public class IppResponse {
    * Decision for this programming solution is based on the structure of IPP tag
    * sequences to clarify the attribute structure with its values.
    * </p>
-   * 
+   *
    * @return list of attributes group
    */
   private List<AttributeGroup> getAttributeGroupList() {
@@ -347,7 +347,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setAttributeGroup(byte tag) {
@@ -364,7 +364,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    */
   private void closeAttributeGroup() {
     if (_attributeGroupResult != null) {
@@ -378,7 +378,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setTextAttribute(byte tag) {
@@ -410,7 +410,7 @@ public class IppResponse {
 
   /**
    * TODO: natural-language not considered in reporting
-   * 
+   *
    * @param tag
    */
   private void setTextWithLanguageAttribute(byte tag) {
@@ -453,7 +453,7 @@ public class IppResponse {
 
   /**
    * TODO: natural-language not considered in reporting
-   * 
+   *
    * @param tag
    */
   private void setNameWithLanguageAttribute(byte tag) {
@@ -495,7 +495,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setBooleanAttribute(byte tag) {
@@ -522,7 +522,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setDateTimeAttribute(byte tag) {
@@ -551,7 +551,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setIntegerAttribute(byte tag) {
@@ -577,7 +577,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setNoValueAttribute(byte tag) {
@@ -585,14 +585,14 @@ public class IppResponse {
     if ((length != 0) && (_buf.remaining() >= length)) {
       setAttributeName(length);
     }
-    
-    // skip 2 Bytes (short value) of attribute value length (0x0000) in buffer 
+
+    // skip 2 Bytes (short value) of attribute value length (0x0000) in buffer
     if (_buf.remaining() >= 2)
     	_buf.position(_buf.position() + 2);
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setRangeOfIntegerAttribute(byte tag) {
@@ -619,7 +619,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setResolutionAttribute(byte tag) {
@@ -648,7 +648,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    */
   private void setEnumAttribute(byte tag) {
@@ -685,7 +685,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param length
    */
   private void setAttributeName(short length) {
@@ -723,7 +723,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param tag
    * @return
    */
@@ -742,7 +742,7 @@ public class IppResponse {
   }
 
   /**
-   * 
+   *
    * @param value
    * @param nameOfAttribute
    * @return
@@ -758,55 +758,60 @@ public class IppResponse {
     }
 
     int enumValue = 0;
-    if (value.contains("0x")) {
+    if(value.contains("0x")) {
       value = value.replace("0x", "");
-      ;
       enumValue = Integer.parseInt(value, 16);
-    } else {
+    } 
+    else {
       enumValue = Integer.parseInt(value, 10);
     }
     return getEnumName(enumValue, nameOfAttribute);
   }
 
   /**
-   * 
+   *
    * @param value
    * @nameOfAttribute
    * @return
    */
   private String getEnumName(int value, String nameOfAttribute) {
+
     if (nameOfAttribute == null) {
       LOG.error("IppResponse.getEnumName(int,String): nameOfAttribute is null");
       return null;
     }
+
     int l = _attributeGroupList.size();
     for (int i = 0; i < l; i++) {
+
       AttributeGroup attributeGroup = _attributeGroupList.get(i);
       List<Attribute> attributeList = attributeGroup.getAttribute();
       int ll = attributeList.size();
       for (int j = 0; j < ll; j++) {
+
         Attribute attribute = attributeList.get(j);
         String attributeName = attribute.getName();
         if ((attributeName != null) && (attributeName.equals(nameOfAttribute))) {
+
           List<AttributeValue> attributeValueList = attribute.getAttributeValue();
           int lll = attributeValueList.size();
           for (int z = 0; z < lll; z++) {
+
             AttributeValue attributeValue = attributeValueList.get(z);
             if (attributeValue.getSetOfEnum() != null) {
+
               SetOfEnum setOfEnum = attributeValue.getSetOfEnum();
               List<org.cups4j.ipp.attributes.Enum> enumList = setOfEnum.getEnum();
               int llll = enumList.size();
               for (int w = 0; w < llll; w++) {
+                
                 org.cups4j.ipp.attributes.Enum enumEntry = enumList.get(w);
                 String enumValueString = enumEntry.getValue();
+
                 int enumValue = 0;
-                // some IPP enumerations are in hex, other decimal
-                // see http://www.iana.org/assignments/ipp-registrations for
-                // reference
-                if (enumValueString.contains("0x")) {
-                  enumValueString = enumValueString.replace("0x", "");
-                  ;
-                  enumValue = Integer.parseInt(enumValueString, 16);
+
+                if (enumValueString.startsWith("0x") || enumValueString.startsWith("0X")) {
+                  enumValue = Integer.parseInt(enumValueString.substring(2), 16);
                 } else {
                   enumValue = Integer.parseInt(enumValueString, 10);
                 }
@@ -814,15 +819,17 @@ public class IppResponse {
                   return enumEntry.getName();
                 }
               }
-            } else {
-              LOG.error("IPPResponse.getEnumName(): " + "set-of-enum is null for attribute " + attributeName
-                  + ". Please control " + "the enumeration list in the XML file");
-              return null;
+            } 
+            else {
+              System.out.println("IPPResponse.getEnumName(): " + "set-of-enum is null for attribute " + attributeName + ". Please control " + "the enumeration list in the XML file");
+              continue;
             }
           }
         }
       }
     }
-    return "enum name not found in IANA list: " + value;
+
+    LOG.error("enum name not found in IANA list => Attribute = " + nameOfAttribute + " | Value = " + value);
+    return null;
   }
 }

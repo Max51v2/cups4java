@@ -16,9 +16,17 @@
  */
 package org.cups4j.operations.ipp;
 
-import ch.ethz.vppserver.ippclient.IppResponse;
-import ch.ethz.vppserver.ippclient.IppResult;
-import ch.ethz.vppserver.ippclient.IppTag;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.SequenceInputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.ByteBuffer;
+import java.util.List;
+import java.util.Map;
+
 import org.apache.commons.io.IOUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsClient;
@@ -32,12 +40,9 @@ import org.cups4j.operations.IppHttp;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.nio.ByteBuffer;
-import java.util.List;
-import java.util.Map;
+import ch.ethz.vppserver.ippclient.IppResponse;
+import ch.ethz.vppserver.ippclient.IppResult;
+import ch.ethz.vppserver.ippclient.IppTag;
 
 /**
  * The class IppSendDocumentOperation represents the operation for sending a
@@ -308,18 +313,19 @@ public class IppSendDocumentOperation extends IppPrintJobOperation {
 
     private IppResult sendRequest(CupsPrinter printer, URI uri, ByteBuffer ippBuf,
     		InputStream documentStream, CupsAuthentication creds) throws IOException {
-        IppRequest ippRequest = IppHttp.createRequest(uri);
+
+        IppHttp http = IppHttp.getInstance();
+        IppRequest ippRequest = http.createRequest(uri);
 
         byte[] bytes = new byte[ippBuf.limit()];
         ippBuf.get(bytes);
         ByteArrayInputStream headerStream = new ByteArrayInputStream(bytes);
 
-        InputStream inputStream =
-                new SequenceInputStream(headerStream, documentStream);
+        InputStream inputStream = new SequenceInputStream(headerStream, documentStream);
         ippRequest.setEntity(inputStream, IPP_MIME_TYPE);
-        IppHttp.setHttpHeaders(ippRequest, printer, creds, uri);
+        http.setHttpHeaders(ippRequest, printer, creds, uri);
 
-        IppClient client = IppHttp.createHttpClient();
+        IppClient client = http.createHttpClient();
         IppResponseHandler<IppResult> handler =
                 (statusCode, reasonPhrase, body) -> {
                     LOG.debug("Received from {}: {}", uri, statusCode);

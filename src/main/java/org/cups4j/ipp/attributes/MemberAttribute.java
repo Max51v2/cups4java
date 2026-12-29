@@ -14,21 +14,23 @@
  */
 package org.cups4j.ipp.attributes;
 
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlType;
+import org.simpleframework.xml.Namespace;
+import org.simpleframework.xml.Root;
 
-@XmlType(name = "member-attribute")
+
+@Root(name = "member-attribute", strict = false)
+@Namespace(reference = "http://www.vppserver.ethz.ch/schema/ippclient")
 public class MemberAttribute {
 
-    @XmlAttribute(required = true)
+    @org.simpleframework.xml.Attribute(name = "name", required = true)
     protected String name;
-    @XmlAttribute(required = true)
+    @org.simpleframework.xml.Attribute(name = "tag", required = true)
     protected String tag;
-    @XmlAttribute(name = "tag-name", required = true)
+    @org.simpleframework.xml.Attribute(name = "tag-name", required = true)
     protected String tagName;
-    @XmlAttribute
+    @org.simpleframework.xml.Attribute(name = "value", required = false)
     protected String value;
-    @XmlAttribute
+    @org.simpleframework.xml.Attribute(name = "description", required = false)
     protected String description;
 
     public String getName() {

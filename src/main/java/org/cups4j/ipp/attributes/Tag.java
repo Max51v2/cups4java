@@ -1,18 +1,21 @@
 package org.cups4j.ipp.attributes;
 
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlType;
+import org.simpleframework.xml.ElementList;
+import org.simpleframework.xml.Namespace;
+import org.simpleframework.xml.Root;
 
-@XmlType(name = "tag")
+
+@Root(name = "tag")
+@Namespace(reference = "http://www.vppserver.ethz.ch/schema/ippclient")
 public class Tag {
 
-  @XmlAttribute(required = true)
+  @org.simpleframework.xml.Attribute(name = "value", required = true)
   protected String value;
-  @XmlAttribute(required = true)
+  @org.simpleframework.xml.Attribute(name = "name", required = true)
   protected String name;
-  @XmlAttribute
+  @org.simpleframework.xml.Attribute(name = "description", required = false)
   protected String description;
-  @XmlAttribute
+  @org.simpleframework.xml.Attribute(name = "max", required = false)
   protected Short max;
 
   /**
@@ -77,26 +80,4 @@ public class Tag {
   public void setDescription(String value) {
     this.description = value;
   }
-
-  /**
-   * Gets the value of the max property.
-   * 
-   * @return possible object is {@link Short }
-   * 
-   */
-  public Short getMax() {
-    return max;
-  }
-
-  /**
-   * Sets the value of the max property.
-   * 
-   * @param value
-   *          allowed object is {@link Short }
-   * 
-   */
-  public void setMax(Short value) {
-    this.max = value;
-  }
-  
 }

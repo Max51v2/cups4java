@@ -1,9 +1,7 @@
 package org.cups4j;
 
 public enum PrinterStateEnum {
-    IDLE(3, "idle"),
-    PRINTING(4, "printing"),
-    STOPPED(5, "stopped");
+    IDLE(3, "idle"), PROCESSING(4, "processing"), STOPPED(5, "stopped");
 
     private final int value;
     private final String stateName;
@@ -41,7 +39,8 @@ public enum PrinterStateEnum {
      * @return printer state enum for name or null
      */
     public static PrinterStateEnum fromStateName(String stateName) {
-        if (stateName != null) {
+        
+        if (stateName != null) { 
             for (PrinterStateEnum printerState : PrinterStateEnum.values()) {
                 if (stateName.equalsIgnoreCase(printerState.getStateName())) {
                     return printerState;

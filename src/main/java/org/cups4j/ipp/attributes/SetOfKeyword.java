@@ -7,20 +7,24 @@
 
 package org.cups4j.ipp.attributes;
 
-import jakarta.xml.bind.annotation.XmlAccessType;
-import jakarta.xml.bind.annotation.XmlAccessorType;
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlElement;
-import jakarta.xml.bind.annotation.XmlType;
+import org.simpleframework.xml.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@XmlType(name = "set-of-keyword")
-@XmlAccessorType(XmlAccessType.PROPERTY)
-public class SetOfKeyword {
-  
-  protected List<Keyword> keyword;
 
+@Root(name = "set-of-keyword")
+@Namespace(reference = "http://www.vppserver.ethz.ch/schema/ippclient")
+@Default(DefaultType.FIELD)
+public class SetOfKeyword {
+
+  @ElementList(
+          entry = "keyword",
+          inline = true,
+          required = false
+  )
+  protected List<Keyword> keyword;
+  @org.simpleframework.xml.Attribute(name = "description", required = false)
   protected String description;
 
   /**
@@ -45,7 +49,6 @@ public class SetOfKeyword {
    * 
    * 
    */
-  @XmlElement(name ="keyword")
   public List<Keyword> getKeyword() {
     if (keyword == null) {
       keyword = new ArrayList<>();
@@ -59,7 +62,6 @@ public class SetOfKeyword {
    * @return possible object is {@link String }
    * 
    */
-  @XmlAttribute
   public String getDescription() {
     return description;
   }

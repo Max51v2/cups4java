@@ -10,16 +10,16 @@ import java.util.List;
 
 /**
  * Copyright (C) 2008 ITS of ETH Zurich, Switzerland, Sarah Windler Burri
- * 
+ *
  * This program is free software; you can redistribute it and/or modify it under
  * the terms of the GNU Lesser General Public License as published by the Free
  * Software Foundation; either version 3 of the License, or (at your option) any
  * later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful, but WITHOUT
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
  * FOR A PARTICULAR PURPOSE.
- * 
+ *
  * See the GNU Lesser General Public License for more details. You should have
  * received a copy of the GNU Lesser General Public License along with this
  * program; if not, see <http://www.gnu.org/licenses/>.
@@ -35,7 +35,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @return
    */
   public String getHttpStatusResponse() {
@@ -43,7 +43,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @param statusResponse
    */
   public void setHttpStatusResponse(String statusResponse) {
@@ -51,7 +51,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @return
    */
   public String getIppStatusResponse() {
@@ -59,7 +59,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @param statusResponse
    */
   public void setIppStatusResponse(String statusResponse) {
@@ -67,7 +67,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @return
    */
   public List<AttributeGroup> getAttributeGroupList() {
@@ -81,7 +81,7 @@ public class IppResult {
       }
     }
     throw new IllegalArgumentException("tag '" + tagName + "' not found in " + attributeGroupList
-    		+ "; Http status response: " + httpStatusResponse + ", Ipp status response: " + ippStatusResponse);
+            + "; Http status response: " + httpStatusResponse + ", Ipp status response: " + ippStatusResponse);
   }
 
   public boolean hasAttributeGroup(String tagName) {
@@ -94,7 +94,7 @@ public class IppResult {
   }
 
   /**
-   * 
+   *
    * @param group
    */
   public void setAttributeGroupList(List<AttributeGroup> group) {
@@ -116,32 +116,32 @@ public class IppResult {
    * @since 0.8 (09-Apr-2025, Oli B.)
    */
   public int getIppStatusCode() {
-        String code = StringUtils.substringAfter(ippStatusResponse, "Status Code:");
-        if (StringUtils.isBlank(code)) {
-            log.debug("No status code found in ipp response '{}'.", ippStatusResponse);
-            return 0;
-        }
-        code = StringUtils.substringBefore(code, "(").trim();
-        if (code.startsWith("0x")) {
-            code = code.substring(2);
-        }
-        return Integer.parseInt(code);
+    String code = StringUtils.substringAfter(ippStatusResponse, "Status Code:");
+    if (StringUtils.isBlank(code)) {
+      log.debug("No status code found in ipp response '{}'.", ippStatusResponse);
+      return 0;
     }
-
-    /**
-     * Combines the HTTP and IPP status code. The resulting status code is
-     * the max value of both.
-     *
-     * @return a number like {@link #getHttpStatusCode()}
-     * @since 0.8 (09-Apr-2025, Oli B.)
-     */
-    public int getStatusCode() {
-        return Math.max(httpStatusCode, getIppStatusCode());
+    code = StringUtils.substringBefore(code, "(").trim();
+    if (code.startsWith("0x")) {
+      code = code.substring(2);
     }
+    return Integer.parseInt(code);
+  }
 
-	public boolean isPrintQueueUnavailable() {
-		return ippStatusResponse != null && ippStatusResponse.contains("client-error-not-possible");
-	}
+  /**
+   * Combines the HTTP and IPP status code. The resulting status code is
+   * the max value of both.
+   *
+   * @return a number like {@link #getHttpStatusCode()}
+   * @since 0.8 (09-Apr-2025, Oli B.)
+   */
+  public int getStatusCode() {
+    return Math.max(httpStatusCode, getIppStatusCode());
+  }
+
+  public boolean isPrintQueueUnavailable() {
+    return ippStatusResponse != null && ippStatusResponse.contains("client-error-not-possible");
+  }
 
   @Override
   public String toString() {

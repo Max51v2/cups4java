@@ -1,8 +1,17 @@
 package org.cups4j.operations;
 
-import ch.ethz.vppserver.ippclient.IppResponse;
-import ch.ethz.vppserver.ippclient.IppResult;
-import ch.ethz.vppserver.ippclient.IppTag;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.SequenceInputStream;
+import java.io.UnsupportedEncodingException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.apache.commons.io.IOUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsClient;
@@ -14,13 +23,9 @@ import org.cups4j.ipp.attributes.Attribute;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.*;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Map;
+import ch.ethz.vppserver.ippclient.IppResponse;
+import ch.ethz.vppserver.ippclient.IppResult;
+import ch.ethz.vppserver.ippclient.IppTag;
 
 public abstract class IppOperation {
   protected short operationID = -1; // IPP operation ID
@@ -230,10 +235,11 @@ public abstract class IppOperation {
       return null;
     }
 
-    IppClient client = IppHttp.createHttpClient();
+    IppHttp http = IppHttp.getInstance();
+    IppClient client = http.createHttpClient();
 
-    IppRequest ippRequest = IppHttp.createRequest(url);
-    IppHttp.setHttpHeaders(ippRequest, printer, creds, url);
+    IppRequest ippRequest = http.createRequest(url);
+    http.setHttpHeaders(ippRequest, printer, creds, url);
 
     byte[] bytes = new byte[ippBuf.limit()];
     ippBuf.get(bytes);

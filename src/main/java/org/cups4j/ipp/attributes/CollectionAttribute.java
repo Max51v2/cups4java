@@ -14,29 +14,27 @@
  */
 package org.cups4j.ipp.attributes;
 
-import jakarta.xml.bind.annotation.XmlAttribute;
-import jakarta.xml.bind.annotation.XmlElement;
-import jakarta.xml.bind.annotation.XmlType;
-
-import java.util.ArrayList;
+import org.simpleframework.xml.ElementList;
+import org.simpleframework.xml.Namespace;
+import org.simpleframework.xml.Root;
 import java.util.List;
 
-@XmlType(name = "collection-attribute")
+
+@Root(name = "collection-attribute", strict = false)
+@Namespace(reference = "http://www.vppserver.ethz.ch/schema/ippclient")
 public class CollectionAttribute {
 
-    @XmlElement(name = "member-attribute")
+    @ElementList(
+            entry = "member-attribute",
+            inline = true,
+            required = false
+    )
     protected List<MemberAttribute> memberAttribute;
-    @XmlAttribute(required = true)
+    @org.simpleframework.xml.Attribute(name = "name", required = true)
     protected String name;
-    @XmlAttribute
+    @org.simpleframework.xml.Attribute(name = "description", required = false)
     protected String description;
 
-    public List<MemberAttribute> getMemberAttribute() {
-        if (memberAttribute == null) {
-            memberAttribute = new ArrayList<>();
-        }
-        return this.memberAttribute;
-    }
 
     public String getName() {
         return name;
