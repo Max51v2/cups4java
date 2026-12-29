@@ -4,7 +4,7 @@ import ch.ethz.vppserver.ippclient.IppResponse;
 import ch.ethz.vppserver.ippclient.IppResult;
 import org.apache.commons.io.FileUtils;
 import org.cups4j.CupsPrinter;
-import org.cups4j.CupsPrinterIT;
+import org.cups4j.CupsPrinterITTest;
 import org.cups4j.ipp.attributes.Attribute;
 import org.cups4j.ipp.attributes.AttributeGroup;
 import org.cups4j.operations.AbstractIppOperationTest;
@@ -143,7 +143,7 @@ public class IppSendDocumentOperationTest extends AbstractIppOperationTest {
 
     @Test
     public void testRequest() throws Exception {
-        CupsPrinter printer = CupsPrinterIT.getPrinter();
+        CupsPrinter printer = CupsPrinterITTest.getPrinter();
         if (printer == null) {
             LOG.info("You must set system property 'printer' to activate this test!");
             LOG.info("testRequest() is SKIPPED.");

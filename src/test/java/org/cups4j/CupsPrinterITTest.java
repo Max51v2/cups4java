@@ -39,9 +39,9 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @author oboehm
  */
-public final class CupsPrinterIT {
+public final class CupsPrinterITTest {
 
-    private static final Logger log = LoggerFactory.getLogger(CupsPrinterIT.class);
+    private static final Logger log = LoggerFactory.getLogger(CupsPrinterITTest.class);
     private CupsPrinter printer;
 
     @BeforeEach

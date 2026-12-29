@@ -19,6 +19,8 @@ Migrated :
     
       => Can be rolled back between 11 and 27 in pom.xml
 
+    - Commons-IO and Commons-lang-3 lib methods replaced by local static methods
+
 
 Fixed :
 

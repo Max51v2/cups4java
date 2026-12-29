@@ -5,16 +5,15 @@ import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.Calendar;
-
-import org.apache.commons.codec.binary.Base64;
-import org.apache.commons.lang3.StringUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsPrinter;
 import org.cups4j.http.IppClient;
 import org.cups4j.http.IppRequest;
 import org.cups4j.http.JdkIppRequest;
 import org.cups4j.http.RetryingIppClient;
+import org.cups4j.util.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -114,8 +113,7 @@ public final class IppHttp {
 		if (hasCredentials(creds)) {
 			checkAuthAllowed(uri);
 			String auth = creds.getUserid() + ":" + creds.getPassword();
-			byte[] encodedAuth =
-					Base64.encodeBase64(auth.getBytes(StandardCharsets.ISO_8859_1));
+			byte[] encodedAuth = Base64.getEncoder().encode(auth.getBytes(StandardCharsets.ISO_8859_1));
 			String authHeader = "Basic " + new String(encodedAuth);
 			httpPost.setHeader("Authorization", authHeader);
 		}

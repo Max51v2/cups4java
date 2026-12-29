@@ -14,9 +14,9 @@ package org.cups4j;
  * You should have received a copy of the GNU Lesser General Public License along with Cups4J. If
  * not, see <http://www.gnu.org/licenses/>.
  */
-import org.apache.commons.lang3.StringUtils;
 import org.cups4j.ipp.units.NumberUpLayout;
 import org.cups4j.ipp.units.PrinterResolution;
+import org.cups4j.util.StringUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;

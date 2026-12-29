@@ -2,7 +2,7 @@ package org.cups4j.operations.ipp;
 
 import ch.ethz.vppserver.ippclient.IppResult;
 import org.cups4j.CupsPrinter;
-import org.cups4j.CupsPrinterIT;
+import org.cups4j.CupsPrinterITTest;
 import org.cups4j.ipp.attributes.Attribute;
 import org.cups4j.ipp.attributes.AttributeGroup;
 import org.cups4j.operations.AbstractIppOperationTest;
@@ -55,7 +55,7 @@ public class IppCreateJobOperationTest extends AbstractIppOperationTest {
 
   @Disabled
   public void testRequest() throws Exception {
-    CupsPrinter cupsPrinter = CupsPrinterIT.getPrinter();
+    CupsPrinter cupsPrinter = CupsPrinterITTest.getPrinter();
     if (cupsPrinter == null) {
       LOG.warn("No default printer found for testing - run test with '-Dprinter=...' to define it.");
       return;

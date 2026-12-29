@@ -32,18 +32,18 @@ import com.jgoodies.forms.layout.FormLayout;
 
 import ch.ethz.vppserver.ippclient.IppResult;
 
-public class PrinterAttributes {
+public class PrinterAttributesTest {
   private JTabbedPane mainTab = new JTabbedPane();
   private String hostname = "localhost";
 
   public static void main(String[] args) {
-    new PrinterAttributes((args.length > 0) ? args[0] : null);
+    new PrinterAttributesTest((args.length > 0) ? args[0] : null);
   }
 
   /**
    * @param args
    */
-  public PrinterAttributes(String host) {
+  public PrinterAttributesTest(String host) {
     try {
       if (host != null)
         hostname = host;

@@ -26,8 +26,6 @@ import java.net.URISyntaxException;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Map;
-
-import org.apache.commons.io.IOUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsClient;
 import org.cups4j.CupsPrinter;
@@ -37,6 +35,7 @@ import org.cups4j.http.IppRequest;
 import org.cups4j.http.IppResponseHandler;
 import org.cups4j.ipp.attributes.AttributeGroup;
 import org.cups4j.operations.IppHttp;
+import org.cups4j.util.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author oboehm
  * @since 0.8.2 (14.05.26)
  */
-public class IppClientIT extends AbstractIppOperationTest {
+public class IppClientITTest extends AbstractIppOperationTest {
 
     //VAR
     IppHttp http = IppHttp.getInstance();

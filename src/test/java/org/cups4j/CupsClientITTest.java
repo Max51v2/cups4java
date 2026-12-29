@@ -38,7 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * @author oboehm
  * @since 0.8.4
  */
-public class CupsClientIT extends AbstractIppOperationTest {
+public class CupsClientITTest extends AbstractIppOperationTest {
 
     private static final String ADDED_PRINTER_NAME = "test-printer-client";
     private static final URI DEVICE_URI = URI.create("socket://localhost:9100");

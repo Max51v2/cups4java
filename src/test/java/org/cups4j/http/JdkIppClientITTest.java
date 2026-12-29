@@ -24,7 +24,7 @@ import java.time.Duration;
  * @author oboehm
  * @since 0.8.2 (27.05.26)
  */
-public class JdkIppClientIT extends IppClientIT {
+public class JdkIppClientITTest extends IppClientITTest {
 
     @Override
     protected IppClient createHttpClient() {

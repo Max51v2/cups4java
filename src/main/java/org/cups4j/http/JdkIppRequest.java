@@ -14,7 +14,7 @@
  */
 package org.cups4j.http;
 
-import org.apache.commons.lang3.StringUtils;
+import org.cups4j.util.StringUtils;
 
 import java.io.InputStream;
 import java.net.URI;

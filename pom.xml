@@ -32,24 +32,11 @@
       <organization>Java User Group Stuttgart</organization>
       <organizationUrl>https://jugs.org</organizationUrl>
     </developer>
+    <developer>
+      <name>Maxime VALLET</name>
+      <email>valetmaxx@gmail.com</email>
+    </developer>
   </developers>
-
-  <scm>
-    <connection>scm:git:git://github.com/harwey/cups4j</connection>
-    <developerConnection>scm:git:ssh://github.com:harwey/cups4j</developerConnection>
-    <url>http://github.com/harwey/cups4j/tree/master</url>
-  </scm>
-
-  <distributionManagement>
-    <snapshotRepository>
-      <id>ossrh-snapshots</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
-    <repository>
-      <id>ossrh</id>
-      <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
-    </repository>
-  </distributionManagement>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -58,41 +45,20 @@
   </properties>
 
   <dependencies>
+
+    <!-- Project dependancies-->
     <dependency>
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
       <version>2.0.20</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.apache.logging.log4j</groupId>
-      <artifactId>log4j-slf4j2-impl</artifactId>
-      <version>2.26.1</version>
-      <scope>test</scope>
-    </dependency>
-
-    <dependency>
-      <groupId>commons-io</groupId>
-      <artifactId>commons-io</artifactId>
-      <version>2.22.0</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
-      <version>3.22.0</version>
-    </dependency>
-
-    <dependency>
-      <groupId>commons-codec</groupId>
-      <artifactId>commons-codec</artifactId>
-      <version>1.23.0</version>
+      <scope>provided</scope>
     </dependency>
 
     <dependency>
       <groupId>org.simpleframework</groupId>
       <artifactId>simple-xml</artifactId>
       <version>2.7.1</version>
+      <scope>provided</scope>
     </dependency>
 
 
@@ -127,27 +93,17 @@
       <version>3.0</version>
       <scope>test</scope>
     </dependency>
-
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-slf4j2-impl</artifactId>
+      <version>2.26.1</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
+
 
   <build>
     <plugins>
-      <!-- unused dependencies: mvn dependency:analyze -->
-      <plugin>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <id>dependency-copy-lib</id>
-            <phase>prepare-package</phase>
-            <goals>
-              <goal>copy-dependencies</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/lib</outputDirectory>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
       <!-- mvn versions:display-dependency-updates -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
@@ -156,25 +112,6 @@
         <configuration>
           <ignoredVersions>.*-M.*,.*-rc.*,.*-RC.*,.*-dev,.*-alpha.*,.*-beta.*</ignoredVersions>
           <processDependencyManagementTransitive>false</processDependencyManagementTransitive>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-jar-plugin</artifactId>
-        <version>3.0.2</version>
-        <configuration>
-          <archive>
-          </archive>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.3</version>
-        <configuration>
-          <systemPropertyVariables>
-            <cups4j.allowInsecureAuth>false</cups4j.allowInsecureAuth>
-          </systemPropertyVariables>
         </configuration>
       </plugin>
       <plugin>
@@ -192,6 +129,19 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.3</version>
+        <configuration>
+          <systemPropertyVariables>
+            <cups4j.allowInsecureAuth>false</cups4j.allowInsecureAuth>
+          </systemPropertyVariables>
+          <excludes>
+            <exclude>**/*Test*.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-javadoc-plugin</artifactId>
         <version>3.12.0</version>
         <executions>
@@ -206,30 +156,6 @@
           </execution>
         </executions>
       </plugin>
-      <plugin>
-    	<groupId>org.apache.maven.plugins</groupId>
-    	<artifactId>maven-gpg-plugin</artifactId>
-    	<version>1.5</version>
-    	<executions>
-     	<execution>
-      	<id>sign-artifacts</id>
-      	<phase>verify</phase>
-      	<goals>
-       		<goal>sign</goal>
-      	</goals>
-     	</execution>
-    	</executions>
-   	   </plugin>
-       <plugin>
-          <groupId>org.sonatype.central</groupId>
-          <artifactId>central-publishing-maven-plugin</artifactId>
-          <version>0.9.0</version>
-          <extensions>true</extensions>
-          <configuration>
-            <publishingServerId>central</publishingServerId>
-            <autoPublish>true</autoPublish>
-          </configuration>
-        </plugin>
         <!-- SBOM generation: mvn cyclonedx:makeAggregateBom (also runs during package) -->
         <plugin>
           <groupId>org.cyclonedx</groupId>

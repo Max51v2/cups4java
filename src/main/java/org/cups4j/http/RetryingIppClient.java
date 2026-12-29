@@ -15,7 +15,6 @@
 
 package org.cups4j.http;
 
-import org.apache.commons.lang3.ThreadUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -61,7 +60,12 @@ public class RetryingIppClient extends JdkIppClient implements IppClient {
                 }
                 Duration delay = Duration.of(attempt * 50L, ChronoUnit.MILLIS);
                 log.trace("Waiting {} after {} try to connect to {}.", delay, attempt, request );
-                ThreadUtils.sleepQuietly(delay);
+
+                try {
+                    Thread.sleep(delay);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
         throw new NetworkException("cannot connect to " + request, last);

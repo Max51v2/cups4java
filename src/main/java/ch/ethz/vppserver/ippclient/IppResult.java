@@ -1,7 +1,7 @@
 package ch.ethz.vppserver.ippclient;
 
-import org.apache.commons.lang3.StringUtils;
 import org.cups4j.ipp.attributes.AttributeGroup;
+import org.cups4j.util.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -122,7 +122,7 @@ public class IppResult {
       return 0;
     }
     code = StringUtils.substringBefore(code, "(").trim();
-    if (code.startsWith("0x")) {
+    if (code.startsWith( "0x")) {
       code = code.substring(2);
     }
     return Integer.parseInt(code);

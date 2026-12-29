@@ -11,8 +11,6 @@ import java.net.URL;
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
-
-import org.apache.commons.io.IOUtils;
 import org.cups4j.CupsAuthentication;
 import org.cups4j.CupsClient;
 import org.cups4j.CupsPrinter;
@@ -20,6 +18,7 @@ import org.cups4j.http.IppClient;
 import org.cups4j.http.IppRequest;
 import org.cups4j.http.IppResponseHandler;
 import org.cups4j.ipp.attributes.Attribute;
+import org.cups4j.util.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
